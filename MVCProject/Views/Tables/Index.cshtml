@@ -1,0 +1,233 @@
+@{
+    
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Управление данными</title>
+  <link rel="stylesheet" href="~/css/site.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" aria-label="Список таблиц">
+      <div class="sidebar-heading">
+        <span class="sidebar-kicker">РАЗДЕЛЫ</span>
+        <span class="sidebar-caption">Таблицы базы данных</span>
+      </div>
+
+      <nav class="table-navigation" aria-label="Таблицы">
+        <a class="nav-button active" href="?table=users" aria-current="page">
+          <span>Пользователи</span>
+          <span class="nav-count">12</span>
+        </a>
+        <a class="nav-button" href="?table=products">
+          <span>Товары</span>
+          <span class="nav-count">12</span>
+        </a>
+        <a class="nav-button" href="?table=orders">
+          <span>Заказы</span>
+          <span class="nav-count">12</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">БАЗА ДАННЫХ <span>/</span> <span>ПОЛЬЗОВАТЕЛИ</span></div>
+          <h1 id="pageTitle">Пользователи</h1>
+          <p class="page-description">Просмотр и управление записями пользователей.</p>
+        </div>
+      </header>
+
+      <section class="table-section" aria-labelledby="pageTitle">
+        <div class="table-toolbar">
+          <div class="table-summary">
+            <span class="table-summary-label">Все записи</span>
+            <span class="record-count">12 записей</span>
+          </div>
+
+          <div class="toolbar-actions">
+            <form class="search-controls" method="get" action="">
+              <input type="hidden" name="table" value="users">
+              <label class="filter-select-wrap">
+                <span class="visually-hidden">Столбец для поиска</span>
+                <select class="filter-select" name="column" aria-label="Столбец для поиска">
+                  <option value="*" selected>Все столбцы</option>
+                  <option value="id">ID</option>
+                  <option value="name">Имя</option>
+                  <option value="email">Электронная почта</option>
+                  <option value="role">Роль</option>
+                  <option value="status">Статус</option>
+                </select>
+              </label>
+              <label class="search-box">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input type="search" name="search" placeholder="Введите значение..." autocomplete="off" aria-label="Значение для поиска">
+              </label>
+              <button class="button button-secondary search-submit" type="submit">Найти</button>
+            </form>
+
+            <a class="button button-primary" href="?table=users&amp;action=create">
+              <span class="add-icon" aria-hidden="true">＋</span>
+              Добавить
+            </a>
+          </div>
+        </div>
+
+        <div class="pagination-strip pagination-top">
+          <span class="pagination-page-label">Страница 1 из 2</span>
+          <div class="pagination-controls" aria-label="Пагинация сверху">
+            <a class="pagination-arrow" href="?table=users&amp;page=1&amp;pageSize=10" aria-label="Предыдущая страница" aria-disabled="true" title="Предыдущая страница">‹</a>
+            <span class="pagination-current">1 / 2</span>
+            <a class="pagination-arrow" href="?table=users&amp;page=2&amp;pageSize=10" aria-label="Следующая страница" title="Следующая страница">›</a>
+          </div>
+        </div>
+
+        <div class="table-frame">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Имя</th>
+                  <th scope="col">Электронная почта</th>
+                  <th scope="col">Роль</th>
+                  <th scope="col">Статус</th>
+                  <th scope="col" class="actions-heading">Действия</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td><td>Анна Смирнова</td><td>anna.smirnova@example.com</td><td>Администратор</td><td>Активен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=1">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="1">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td><td>Иван Петров</td><td>ivan.petrov@example.com</td><td>Пользователь</td><td>Активен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=2">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="2">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>3</td><td>Мария Иванова</td><td>maria.ivanova@example.com</td><td>Менеджер</td><td>Активен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=3">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="3">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>4</td><td>Дмитрий Соколов</td><td>d.sokolov@example.com</td><td>Пользователь</td><td>Неактивен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=4">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="4">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>5</td><td>Елена Кузнецова</td><td>e.kuznetsova@example.com</td><td>Пользователь</td><td>Активен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=5">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="5">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>6</td><td>Алексей Волков</td><td>a.volkov@example.com</td><td>Менеджер</td><td>Активен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=6">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="6">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>7</td><td>Ольга Морозова</td><td>o.morozova@example.com</td><td>Пользователь</td><td>Неактивен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=7">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="7">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>8</td><td>Сергей Новиков</td><td>s.novikov@example.com</td><td>Пользователь</td><td>Активен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=8">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="8">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>9</td><td>Наталья Фёдорова</td><td>n.fedorova@example.com</td><td>Администратор</td><td>Активен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=9">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="9">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+                <tr>
+                  <td>10</td><td>Павел Морозов</td><td>p.morozov@example.com</td><td>Пользователь</td><td>Неактивен</td>
+                  <td class="row-actions">
+                    <a class="row-action edit-action" href="?table=users&amp;action=edit&amp;id=10">Изменить</a>
+                    <form class="inline-action-form" method="post" action="#">
+                      <input type="hidden" name="id" value="10">
+                      <button class="row-action delete-action" type="submit">Удалить</button>
+                    </form>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pagination-strip pagination-bottom">
+          <form class="page-size-control" method="get" action="">
+            <input type="hidden" name="table" value="users">
+            <input type="hidden" name="page" value="1">
+            <label for="pageSizeSelect">Строк на странице</label>
+            <select id="pageSizeSelect" name="pageSize" aria-label="Количество отображаемых строк">
+              <option value="10" selected>10</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+            <button class="page-size-submit" type="submit">Применить</button>
+          </form>
+          <span class="pagination-range">Показано 1–10 из 12</span>
+          <div class="pagination-controls" aria-label="Пагинация снизу">
+            <a class="pagination-arrow" href="?table=users&amp;page=1&amp;pageSize=10" aria-label="Предыдущая страница" aria-disabled="true" title="Предыдущая страница">‹</a>
+            <span class="pagination-current">1 / 2</span>
+            <a class="pagination-arrow" href="?table=users&amp;page=2&amp;pageSize=10" aria-label="Следующая страница" title="Следующая страница">›</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
